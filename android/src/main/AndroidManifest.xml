@@ -22,7 +22,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Share → Rinse: cleans the link and opens the share sheet again with it. -->
+        <!-- Share → Rinse: cleans the link and opens the share menu again with it. -->
         <activity
             android:name=".ShareActivity"
             android:excludeFromRecents="true"

@@ -24,7 +24,7 @@ namespace Rinse
         private readonly ToolStripMenuItem lastBeforeItem = new ToolStripMenuItem("") { Enabled = false };
         private readonly ToolStripMenuItem lastAfterItem = new ToolStripMenuItem("") { Enabled = false };
         private readonly ToolStripMenuItem undoItem = new ToolStripMenuItem("Undo last clean");
-        private readonly ToolStripMenuItem loginItem = new ToolStripMenuItem("Open at login");
+        private readonly ToolStripMenuItem loginItem = new ToolStripMenuItem("Start with Windows");
         private readonly ClipboardWatcher watcher = new ClipboardWatcher();
         private readonly Timer settle = new Timer { Interval = 150 }; // let the copying app finish first
         private readonly Timer flash = new Timer { Interval = 1200 };
@@ -53,7 +53,7 @@ namespace Rinse
             loginItem.Click += (s, e) => { Settings.OpenAtLogin = !Settings.OpenAtLogin; RefreshMenu(); };
             var updatesItem = new ToolStripMenuItem("Check for updates…");
             updatesItem.Click += (s, e) => OpenInBrowser(ReleasesPage);
-            var quitItem = new ToolStripMenuItem("Quit Rinse");
+            var quitItem = new ToolStripMenuItem("Exit");
             quitItem.Click += (s, e) => ExitThread();
 
             menu.Items.AddRange(new ToolStripItem[]
@@ -91,7 +91,7 @@ namespace Rinse
             if (firstRun)
             {
                 tray.ShowBalloonTip(8000, "Rinse is running",
-                    "Links get cleaned as you copy them. Rinse lives in the corner of the taskbar. If you don't see it, click the ^ arrow.",
+                    "Links get cleaned as you copy them. Rinse lives in the corner of the taskbar. If you don't see it, click the ^ arrow (Show hidden icons).",
                     ToolTipIcon.None);
             }
         }

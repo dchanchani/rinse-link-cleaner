@@ -29,9 +29,10 @@ const crypto = require("crypto");
 
 const ROOT = path.join(__dirname, "..");
 const OUTPUT = path.join(__dirname, "Rinse-unsigned.shortcut");
-// One version number for every platform: the Mac app's.
-const VERSION = /<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/
-  .exec(fs.readFileSync(path.join(ROOT, "mac/Info.plist"), "utf8"))[1];
+// The iPhone version. Unlike the other apps, it only changes when the Shortcut itself does,
+// so a release that doesn't touch the iPhone doesn't need a new iCloud link. When this file's
+// output changes, set this to the version being released (see "To release a new version" in the README).
+const VERSION = "1.0";
 
 // Shortcuts file format details (iOS 26 / macOS 26 era; older versions also open these).
 const CLIENT_VERSION = "4033.0.4.3";

@@ -26,11 +26,11 @@ It knows 200+ sites, using the [ClearURLs](https://github.com/ClearURLs/Rules) r
 3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the note about Rinse. You only do this once.
 4. Rinse's icon, a link with a drop, shows up in your menu bar. If macOS asks whether Rinse can paste from other apps, pick Always Allow.
 
-Then just copy links like normal. The icon flashes a checkmark when it cleans one, and the menu lets you see or undo the last change. It opens when you log in, which you can turn off in the menu.
+Then just copy links like normal. The icon flashes a checkmark when it cleans one, and the menu lets you see or undo the last change. It opens when you log in, which you can turn off with **Open at Login** in the menu.
 
 Some apps hide the share ID in the link itself (`reddit.com/r/x/s/…`, `vm.tiktok.com/…`). Rinse opens those to find the real address and cleans that instead. It sends no cookies, so the site can't tell it's you. You can turn this off in the menu.
 
-To remove it, turn off **Open at login** in its menu, quit, and drag Rinse from Applications to the Trash.
+To remove it, turn off **Open at Login** in its menu, quit, and drag Rinse from Applications to the Trash.
 
 Rather build it yourself? Click **Code → Download ZIP** at the top of this page and unzip it. Open Terminal, type `bash ` (with a space), drag in `install-mac.sh`, and press Return. If it asks to install Command Line Tools, say yes, then run it again. It's Apple's free toolkit for building apps.
 
@@ -46,11 +46,11 @@ Tip: tap **Edit Actions** at the bottom of the share sheet and add Rinse to Favo
 
 1. Download `Rinse.exe` from the [latest release](https://github.com/dchanchani/rinse-link-cleaner/releases/latest) and move it somewhere it can stay, like your Documents folder.
 2. Double-click it. Windows says "Windows protected your PC" because Rinse doesn't come from a paid, registered developer. Click **More info → Run anyway**. You only do this once.
-3. Rinse's icon shows up in the tray by the clock. Windows 11 hides new icons under the **^** arrow at first; drag it onto the taskbar if you want to see it.
+3. Rinse's icon shows up in the system tray by the clock. Windows 11 hides new icons under the **^** arrow (Show hidden icons) at first; drag it onto the taskbar if you want to see it.
 
-It works like the Mac version: copy links like normal, and the menu shows the last change with undo. It starts when you log in, which you can turn off in the menu.
+It works like the Mac version: copy links like normal, and the menu shows the last change with undo. It starts with Windows, which you can turn off with **Start with Windows** in the menu.
 
-To remove it, turn off **Open at login** in its menu, quit, and delete `Rinse.exe`.
+To remove it, turn off **Start with Windows** in its menu, click **Exit**, and delete `Rinse.exe`.
 
 ## Android
 
@@ -58,7 +58,7 @@ To remove it, turn off **Open at login** in its menu, quit, and delete `Rinse.ex
 2. Android asks whether your browser may install apps. Allow it, go back and tap **Install**. You can turn that back off afterwards.
 3. If Play Protect says it doesn't recognize the app, tap **More details → Install anyway**.
 
-Android doesn't let apps watch your clipboard either, so it works like the iPhone version. Tap **Share → Rinse** in any app and the share sheet opens again with the clean link. You can also select a link and pick **Rinse** from the menu with Copy and Paste, or copy a link and open the app.
+Android doesn't let apps watch your clipboard either, so it works like the iPhone version. Tap **Share → Rinse** in any app and the share menu opens again with the clean link. You can also select a link and pick **Rinse** from the menu with Copy and Paste, or copy a link and open the app.
 
 The Windows and Android versions are new. They pass the same tests as the others, but haven't been tried on many real computers and phones yet. If something's off, [open an issue](https://github.com/dchanchani/rinse-link-cleaner/issues).
 
@@ -66,7 +66,7 @@ The Windows and Android versions are new. They pass the same tests as the others
 
 Rinse never checks for updates on its own. New versions go on the [Releases](https://github.com/dchanchani/rinse-link-cleaner/releases) page. If you want an email when one comes out, click **Watch → Custom → Releases** at the top of this page.
 
-To update on a Mac, quit Rinse and drag the new one into Applications to replace it (or run the new `install-mac.sh` if that's how you installed). Your settings stay. On iPhone, add the new one and delete the old one. On Windows, quit Rinse and replace `Rinse.exe` with the new one. On Android, install the new `Rinse.apk` over the old one.
+To update on a Mac, quit Rinse and drag the new one into Applications to replace it (or run the new `install-mac.sh` if that's how you installed). macOS may ask you to click **Open Anyway** again. Your settings stay. On iPhone, add the new one and delete the old one. On Windows, exit Rinse and replace `Rinse.exe` with the new one; Windows may show its warning again. On Android, install the new `Rinse.apk` over the old one.
 
 ## Privacy and security
 
@@ -106,9 +106,9 @@ To add a site, add it to `core/rules/extra.json`:
 
 To release a new version:
 
-1. Change the version in `mac/Info.plist` and run `node iphone/build-shortcut.js`.
-2. On a Mac, run `bash iphone/sign-shortcut.sh` to add the new Shortcut. In Shortcuts, right-click it and choose **Share → Copy iCloud Link**.
-3. Add `release-notes/v<version>.md` with what changed and that link, and swap the link in the iPhone section above. Once it's on `main`, GitHub publishes the release and attaches `Rinse-Mac.zip`, `Rinse.exe` and `Rinse.apk`. Edit the file later and the notes update too.
+1. Change the version in `mac/Info.plist`. The Mac, Windows and Android apps all use it.
+2. Run `node iphone/build-shortcut.js`. If `iphone/Rinse-unsigned.shortcut` changed (new rules or steps), the iPhone needs a new link: set `VERSION` in `iphone/build-shortcut.js` to the new version and run it again. Then on a Mac, run `bash iphone/sign-shortcut.sh`, right-click Rinse in Shortcuts, choose **Share → Copy iCloud Link**, and swap the link in the iPhone section above. If the file didn't change, keep the current link.
+3. Add `release-notes/v<version>.md` with what changed. Once it's on `main`, GitHub publishes the release and attaches `Rinse-Mac.zip`, `Rinse.exe` and `Rinse.apk`. Edit the file later and the notes update too.
 
 ## License
 
