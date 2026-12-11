@@ -17,6 +17,19 @@
     { "name": "Instagram outbound link is unwrapped", "in": "https://l.instagram.com/?u=https%3A%2F%2Fexample.com%2Fshop%3Futm_source%3Dig&e=AT0abcdef", "out": "https://example.com/shop" },
     { "name": "X post", "in": "https://x.com/NASA/status/1866012345678901234?s=46&t=AbCdEfGhIjKlMnOpQrStUv", "out": "https://x.com/NASA/status/1866012345678901234" },
     { "name": "Twitter post", "in": "https://twitter.com/NASA/status/1866012345678901234?s=20&t=AbCdEfGhIjKlMnOpQrStUv", "out": "https://twitter.com/NASA/status/1866012345678901234" },
+    { "name": "X post with the newer share ID", "in": "https://x.com/NASA/status/1866012345678901234?a=Gh7kQ2xVb9-LmP_WsR4n", "out": "https://x.com/NASA/status/1866012345678901234" },
+    { "name": "X post with the newer share ID and s=", "in": "https://x.com/NASA/status/1866012345678901234?a=Gh7kQ2xVb9-LmP_WsR4n&s=46", "out": "https://x.com/NASA/status/1866012345678901234" },
+    { "name": "X post with a share ID Rinse hasn't seen before", "in": "https://x.com/NASA/status/1866012345678901234?zq=AbCdEf&s=46", "out": "https://x.com/NASA/status/1866012345678901234" },
+    { "name": "X photo", "in": "https://x.com/NASA/status/1866012345678901234/photo/1?a=Gh7kQ2xVb9-LmP_WsR4n&s=46", "out": "https://x.com/NASA/status/1866012345678901234/photo/1" },
+    { "name": "X post on the mobile site", "in": "https://mobile.x.com/NASA/status/1866012345678901234?a=Gh7kQ2xVb9-LmP_WsR4n", "out": "https://mobile.x.com/NASA/status/1866012345678901234" },
+    { "name": "X Space", "in": "https://x.com/i/spaces/1YqKDqkbyXyGV?a=Gh7kQ2xVb9-LmP_WsR4n&s=20", "out": "https://x.com/i/spaces/1YqKDqkbyXyGV" },
+    { "name": "Twitter post with the newer share ID", "in": "https://twitter.com/NASA/status/1866012345678901234?a=Gh7kQ2xVb9-LmP_WsR4n&s=20", "out": "https://twitter.com/NASA/status/1866012345678901234" },
+    { "name": "X profile with the newer share ID", "in": "https://x.com/NASA?a=Gh7kQ2xVb9-LmP_WsR4n&s=21", "out": "https://x.com/NASA" },
+    { "name": "X post shared through fixupx.com", "in": "https://fixupx.com/NASA/status/1866012345678901234?s=46&t=AbCdEfGhIjKlMnOpQrStUv", "out": "https://fixupx.com/NASA/status/1866012345678901234" },
+    { "name": "X post shared through fxtwitter.com", "in": "https://fxtwitter.com/NASA/status/1866012345678901234?a=Gh7kQ2xVb9-LmP_WsR4n", "out": "https://fxtwitter.com/NASA/status/1866012345678901234" },
+    { "name": "Quora answer keeps share=1, which lets people read without logging in", "in": "https://www.quora.com/What-is-a-link-cleaner/answer/Someone?ch=10&oid=123456&share=1&srid=AbCdE&target_type=answer", "out": "https://www.quora.com/What-is-a-link-cleaner/answer/Someone?ch=10&oid=123456&share=1&target_type=answer" },
+    { "name": "Twitch video keeps its start time", "in": "https://www.twitch.tv/videos/2212345678?t=1h2m3s&sr=a", "out": "https://www.twitch.tv/videos/2212345678?t=1h2m3s" },
+    { "name": "Tumblr post", "in": "https://www.tumblr.com/someone/123456789012/some-post?source=share", "out": "https://www.tumblr.com/someone/123456789012/some-post" },
     { "name": "TikTok video from the website", "in": "https://www.tiktok.com/@someone/video/7441234567890123456?is_from_webapp=1&sender_device=pc&web_id=7441111111111111111", "out": "https://www.tiktok.com/@someone/video/7441234567890123456" },
     { "name": "TikTok video from the app", "in": "https://www.tiktok.com/@someone/video/7441234567890123456?_t=ZM-8rXyzAbCdEf&_r=1", "out": "https://www.tiktok.com/@someone/video/7441234567890123456" },
     { "name": "Reddit post", "in": "https://www.reddit.com/r/mac/comments/1h2x3y4/some_title/?share_id=AbCdEfGh123&utm_content=1&utm_medium=ios_app&utm_name=ioscss&utm_source=share&utm_term=1", "out": "https://www.reddit.com/r/mac/comments/1h2x3y4/some_title/" },
@@ -55,7 +68,12 @@
     { "name": "Text with no links", "in": "Meeting moved to 3pm, see you there" },
     { "name": "Empty", "in": "" },
     { "name": "Link with an empty ?", "in": "https://example.com/a?" },
-    { "name": "Generic short link (someone chose it)", "in": "https://bit.ly/3AbCdEf" }
+    { "name": "Generic short link (someone chose it)", "in": "https://bit.ly/3AbCdEf" },
+    { "name": "X search keeps the search", "in": "https://x.com/search?q=rinse&f=live" },
+    { "name": "Share on X button keeps the post to fill in", "in": "https://x.com/intent/post?text=Hello&url=https%3A%2F%2Fexample.com" },
+    { "name": "A site whose name starts like x.com", "in": "https://x-comics.net/?s=batman" },
+    { "name": "A site whose name starts with x.com and goes on", "in": "https://x.company.com/search?s=rinse&t=2" },
+    { "name": "A site whose name starts like twitter.com", "in": "https://twitter.community.example/topics?s=new" }
   ],
 
   "shortLinks": [

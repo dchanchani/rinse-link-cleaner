@@ -6,9 +6,9 @@ When you copy a link, Rinse strips out the share IDs and tracking tags, so the l
 
 ```
 open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=a1b2c3d4e5f6   →  open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT
-youtu.be/dQw4w9WgXcQ?si=Xy12AbCdEf34&t=42                       →  youtu.be/dQw4w9WgXcQ?t=42
+youtu.be/dQw4w9WgXcQ?si=Xy12AbCdEf34&t=42                       →  youtu.be/dQw4w9WgXcQ?t=42 (t= is the start time)
 instagram.com/reel/C9abcDEF123/?igsh=MWx0bXJ3cnd                →  instagram.com/reel/C9abcDEF123/
-x.com/someone/status/1866012345678901234?s=46&t=AbCdEf          →  x.com/someone/status/1866012345678901234
+x.com/someone/status/1866012345678901234?a=Gh7kQ2xVb9-LmP&s=46  →  x.com/someone/status/1866012345678901234
 reddit.com/r/mac/s/AbCdEf123                                    →  reddit.com/r/mac/comments/1h2x3y4/some_title/
 music.apple.com/us/album/…/1499378108?i=1499378615              →  unchanged (i= is the song)
 ```
