@@ -52,6 +52,21 @@
     return out;
   }
 
+  // A site's rules apply only if its pattern matches whole website names: x.com, but not
+  // x.company.com or x-comics.net. Many patterns don't say where the name ends, so a match
+  // that stops partway through a word of the website name doesn't count.
+  // (iphone/build-shortcut.js adds the same check to each pattern for the Shortcut.)
+  var NAME_CHAR = /[a-z0-9-]/i;
+  function matchesSite(pattern, url) {
+    var m = pattern.exec(url);
+    if (!m) return false;
+    var end = m.index + m[0].length;
+    var start = url.indexOf("://") + 3;
+    if (start < 3 || end <= start) return true;
+    var hostEnd = start + /^[^\/?#]*/.exec(url.slice(start))[0].length;
+    return !(end < hostEnd && NAME_CHAR.test(url.charAt(end - 1)) && NAME_CHAR.test(url.charAt(end)));
+  }
+
   function matchesAny(list, text) {
     for (var i = 0; i < list.length; i++) {
       if (list[i].test(text)) return true;
@@ -227,7 +242,7 @@
         var before = current;
         for (var s = 0; s < sites.length; s++) {
           var site = sites[s];
-          if (!site.pattern.test(current) || matchesAny(site.exceptions, current)) continue;
+          if (!matchesSite(site.pattern, current) || matchesAny(site.exceptions, current)) continue;
 
           var unwrapped = null;
           for (var r = 0; r < site.redirections.length && !unwrapped; r++) {

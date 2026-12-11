@@ -68,6 +68,29 @@
     "extra: Google Maps": {
       "urlPattern": "^https?:\\/\\/(?:(?:[a-z0-9-]+\\.)*?google(?:\\.[a-z]{2,}){1,}\\/maps|maps\\.app\\.goo\\.gl\\/)",
       "rules": ["g_ep", "g_st", "entry"]
+    },
+    "extra: X posts": {
+      "about": "Nothing after the ? on a post, photo, video, or Space changes what you see, so all of it goes, including share IDs X adds later. Also covers the sites people use to make X posts preview in chats.",
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:x|twitter|fxtwitter|vxtwitter|fixupx|fixvx)\\.com\\/(?:[a-z0-9_]+\\/status(?:es)?|i(?:\\/web)?\\/status|i\\/spaces)\\/[a-z0-9]+(?:[\\/?#]|$)",
+      "rules": [".+"]
+    },
+    "extra: X": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:x|twitter|fxtwitter|vxtwitter|fixupx|fixvx)\\.com",
+      "rules": ["a", "s", "t", "(?:ref_?)?src", "cn", "ref_url"],
+      "exceptions": ["^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:x|twitter)\\.com\\/i\\/redirect"]
+    },
+    "extra: Quora": {
+      "about": "srid points to whoever shared the link. share=1 stays: it lets people read without logging in.",
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?quora\\.com",
+      "rules": ["srid"]
+    },
+    "extra: Twitch": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?twitch\\.tv",
+      "rules": ["sr", "tt_medium", "tt_content"]
+    },
+    "extra: Tumblr": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?tumblr\\.com",
+      "rules": ["source"]
     }
   }
 }

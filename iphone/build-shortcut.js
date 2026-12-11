@@ -32,7 +32,7 @@ const OUTPUT = path.join(__dirname, "Rinse-unsigned.shortcut");
 // The iPhone version. Unlike the other apps, it only changes when the Shortcut itself does,
 // so a release that doesn't touch the iPhone doesn't need a new iCloud link. When this file's
 // output changes, set this to the version being released (see "To release a new version" in the README).
-const VERSION = "1.0";
+const VERSION = "1.0.2";
 
 // Shortcuts file format details (iOS 26 / macOS 26 era; older versions also open these).
 const CLIENT_VERSION = "4033.0.4.3";
@@ -73,6 +73,9 @@ const RE = {
 const PARAM_BEFORE_QUERY = "(?<=[?&])(?:";
 const PARAM_BEFORE_FRAGMENT = "(?<=[#&])(?:";
 const PARAM_AFTER = ")(?:=[^&]*)?(?=&|$)";
+// Same as matchesSite() in core/scrub.js: a site's pattern has to match whole website
+// names (x.com, not x.company.com), so the match can't stop partway through a word of the name.
+const WHOLE_NAME = "(?!(?<=^https?://[^/?#]{0,300}[a-z0-9-])[a-z0-9-])";
 
 // ---------- rules → data the Shortcut can look up ----------
 
@@ -199,7 +202,7 @@ function buildData(clearUrls, extra, shortLinks) {
     const base = {
       provider: p.name,
       keys: lookupKeys(p.urlPattern),
-      u: p.urlPattern,
+      u: "(?:" + p.urlPattern + ")" + WHOLE_NAME,
       x: exceptions.length ? anyOf(exceptions) : "(?!)"
     };
     // One record per redirect pattern, then per cut, then the parameters, so the
