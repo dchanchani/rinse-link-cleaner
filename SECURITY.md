@@ -1,8 +1,6 @@
 # Security
 
-Rinse reads what you copy, so I take problems seriously.
-
-If you find a security or privacy issue, please don't post it publicly. Report it privately instead: go to the **Security** tab of this repo and click **Report a vulnerability**. I'll get back to you as soon as I can.
+If you find a security or privacy problem in Rinse, please don't post it publicly. Report it privately instead: go to the **Security** tab of this repo and click **Report a vulnerability**. Say which version and system you're on, what you copied (or a similar example), and what Rinse did. I'll get back to you as soon as I can.
 
 Things I'd want to hear about:
 

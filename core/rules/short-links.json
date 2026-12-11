@@ -1,5 +1,5 @@
 {
-  "about": "Share links where the share ID is the link itself. The app opens these quietly (no cookies, so the site can't tell it's you) to find the real address, then cleans that. Generic shorteners like bit.ly are left alone on purpose: someone chose that link.",
+  "about": "Share links where the share ID is the link itself. The app opens these without cookies to find the real address, then cleans that. Generic shorteners like bit.ly are left alone on purpose: someone chose that link.",
 
   "shortLinks": [
     { "site": "Reddit",     "pattern": "^https?:\\/\\/(?:www\\.|old\\.|new\\.|m\\.)?reddit\\.com\\/r\\/[^\\/]+\\/s\\/[A-Za-z0-9]+\\/?(?:[?#]|$)" },
@@ -9,7 +9,7 @@
     { "site": "TikTok",     "pattern": "^https?:\\/\\/(?:vm|vt)\\.tiktok\\.com\\/" },
     { "site": "TikTok",     "pattern": "^https?:\\/\\/(?:www\\.)?tiktok\\.com\\/t\\/" },
     { "site": "Spotify",    "pattern": "^https?:\\/\\/spotify\\.link\\/" },
-    { "site": "Branch app links (Spotify, Strava and others)", "pattern": "^https?:\\/\\/[a-z0-9-]+\\.app\\.link\\/" },
+    { "site": "Branch app links (Spotify, Strava, and others)", "pattern": "^https?:\\/\\/[a-z0-9-]+\\.app\\.link\\/" },
     { "site": "Pinterest",  "pattern": "^https?:\\/\\/pin\\.it\\/" },
     { "site": "Amazon",     "pattern": "^https?:\\/\\/(?:a\\.co\\/d\\/|amzn\\.(?:to|eu|asia)\\/)" },
     { "site": "SoundCloud", "pattern": "^https?:\\/\\/on\\.soundcloud\\.com\\/" },

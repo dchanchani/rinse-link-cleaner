@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds Rinse on this Mac, puts it in Applications and starts it at login.
-# Run it again any time to update. Nothing leaves your Mac.
+# Builds Rinse on this Mac, puts it in Applications, and starts it at login.
+# Run it again any time to update.
 set -euo pipefail
 cd "$(dirname "$0")"
 

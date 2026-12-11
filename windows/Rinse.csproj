@@ -9,7 +9,7 @@
     <Product>Rinse – Link Cleaner</Product>
     <AssemblyTitle>Rinse</AssemblyTitle>
     <Company>Rinse</Company>
-    <Copyright>MIT License</Copyright>
+    <Copyright>Copyright (c) 2026 Dhruv</Copyright>
     <ApplicationIcon>Resources\Rinse.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <DebugType>none</DebugType>
@@ -17,7 +17,7 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <GenerateBindingRedirectsOutputType>false</GenerateBindingRedirectsOutputType>
-    <!-- The version comes from the Mac app's Info.plist, so every version shares one number. -->
+    <!-- The version comes from the Mac app's Info.plist, so the Mac, Windows, and Android apps share one number. -->
     <PlistText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\mac\Info.plist'))</PlistText>
     <PlistVersion>$([System.Text.RegularExpressions.Regex]::Match($(PlistText), 'CFBundleShortVersionString&lt;/key&gt;\s*&lt;string&gt;[0-9.]+').Value)</PlistVersion>
     <Version>$([System.Text.RegularExpressions.Regex]::Replace($(PlistVersion), '^[\s\S]*&gt;', ''))</Version>
@@ -31,7 +31,7 @@
     <PackageReference Include="Jint" Version="4.18.2" />
   </ItemGroup>
 
-  <!-- Packed inside Rinse.exe: the shared cleaner, its rules and the icons. -->
+  <!-- Packed inside Rinse.exe: the shared cleaner, its rules, and the icons. -->
   <ItemGroup>
     <EmbeddedResource Include="..\core\scrub.js" LogicalName="scrub.js" />
     <EmbeddedResource Include="..\core\rules\clearurls.json" LogicalName="rules/clearurls.json" />

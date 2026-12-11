@@ -5,7 +5,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
 
-/** Share → Rinse: cleans the shared text, copies it, and opens the share sheet again with it. */
+/** Share → Rinse: cleans the shared text, copies it, and opens the share menu again with it. */
 public final class ShareActivity extends Activity {
     private Engine engine;
 

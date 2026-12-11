@@ -5,8 +5,8 @@
  * identify who shared it or where it came from (share IDs, utm_ tags, click IDs).
  *
  * Plain JavaScript with no dependencies and no browser APIs, so this one file
- * runs unchanged in the Mac app (JavaScriptCore), the tests (Node), and any
- * other host that can run JavaScript.
+ * runs unchanged in the Mac app (JavaScriptCore), the Windows app (Jint), the
+ * Android app (Android System WebView), and the tests (Node).
  *
  * Rules use the ClearURLs format (https://github.com/ClearURLs/Rules):
  *   urlPattern       which links a site's rules apply to
@@ -88,7 +88,7 @@
 
   // ---------- link anatomy ----------
 
-  // Splits a link into what comes before "?", the "?..." part and the "#..." part,
+  // Splits a link into what comes before "?", the "?..." part, and the "#..." part,
   // without re-encoding anything, so untouched parts stay exactly as copied.
   function splitUrl(url) {
     var hashAt = url.indexOf("#");

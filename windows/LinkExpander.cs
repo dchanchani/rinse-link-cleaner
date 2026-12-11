@@ -8,7 +8,7 @@ namespace Rinse
 {
     /// <summary>
     /// Opens short share links (like reddit.com/r/x/s/AbC123) to find the real address.
-    /// No cookies, so the site sees a visit but can't tell it's you.
+    /// No cookies, so nothing ties the visit to you except your IP address.
     /// </summary>
     public sealed class LinkExpander
     {
@@ -48,7 +48,7 @@ namespace Rinse
             }
             catch (Exception)
             {
-                return new KeyValuePair<string, string>(link, null); // offline, timed out or refused: leave it as is
+                return new KeyValuePair<string, string>(link, null); // offline, timed out, or refused: leave it as is
             }
         }
     }

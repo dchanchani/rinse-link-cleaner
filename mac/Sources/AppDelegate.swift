@@ -12,14 +12,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // The last clean, for the menu and for Undo.
     private var lastOriginal: String?
 
-    private let onItem = NSMenuItem(title: "Clean copied links", action: #selector(AppDelegate.toggleOn), keyEquivalent: "")
-    private let expandItem = NSMenuItem(title: "Expand short share links", action: #selector(AppDelegate.toggleExpand), keyEquivalent: "")
+    private let onItem = NSMenuItem(title: "Clean Copied Links", action: #selector(AppDelegate.toggleOn), keyEquivalent: "")
+    private let expandItem = NSMenuItem(title: "Expand Short Share Links", action: #selector(AppDelegate.toggleExpand), keyEquivalent: "")
     private let lastHeaderItem = NSMenuItem(title: "Nothing cleaned yet", action: nil, keyEquivalent: "")
     private let lastBeforeItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
     private let lastAfterItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
-    private let undoItem = NSMenuItem(title: "Undo last clean", action: #selector(AppDelegate.undoLastClean), keyEquivalent: "")
-    private let updatesItem = NSMenuItem(title: "Check for updates…", action: #selector(AppDelegate.openReleases), keyEquivalent: "")
-    private let loginItem = NSMenuItem(title: "Open at login", action: #selector(AppDelegate.toggleLogin), keyEquivalent: "")
+    private let undoItem = NSMenuItem(title: "Undo Last Clean", action: #selector(AppDelegate.undoLastClean), keyEquivalent: "")
+    private let updatesItem = NSMenuItem(title: "Check for Updates…", action: #selector(AppDelegate.openReleases), keyEquivalent: "")
+    private let loginItem = NSMenuItem(title: "Open at Login", action: #selector(AppDelegate.toggleLogin), keyEquivalent: "")
 
     /// Where new versions are posted. The app only opens it in your browser; it never checks by itself.
     private static let releasesPage = URL(string: "https://github.com/dchanchani/rinse-link-cleaner/releases")!
@@ -205,7 +205,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         pasteboard.setString(original, forType: .string)
         lastSeenChangeCount = pasteboard.changeCount // put back as-is, don't clean it again
         lastOriginal = nil
-        lastHeaderItem.title = "Put the original link back"
+        lastHeaderItem.title = "Original link put back"
         lastBeforeItem.title = ""
         lastAfterItem.title = ""
         refreshMenu()

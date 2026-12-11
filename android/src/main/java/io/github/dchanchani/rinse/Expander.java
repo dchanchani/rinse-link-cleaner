@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Opens short share links (like reddit.com/r/x/s/AbC123) to find the real address.
- * No cookies and no cache, so the site sees a visit but can't tell it's you.
+ * No cookies and no cache, so nothing ties the visit to you except your IP address.
  */
 final class Expander {
     private static final String USER_AGENT =
@@ -44,7 +44,7 @@ final class Expander {
                 try {
                     job.get(20, TimeUnit.SECONDS);
                 } catch (Exception ignored) {
-                    // offline, timed out or refused: leave that link as it is
+                    // offline, timed out, or refused: leave that link as it is
                 }
             }
             Map<String, String> result = new HashMap<>(found);
