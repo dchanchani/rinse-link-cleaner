@@ -40,7 +40,7 @@ Rather build it yourself?
 
 ## iPhone
 
-On your iPhone, tap [Add Rinse](https://www.icloud.com/shortcuts/41127ffbd6fc457cb71252023db053bf), then **Add Shortcut**.
+On your iPhone, tap [Add Rinse](https://www.icloud.com/shortcuts/751a23ed1d22441ab13c9c7bcca9baa5), then **Add Shortcut**.
 
 iPhones don't let apps watch your clipboard, so you run it yourself. Tap **Share → Rinse** in any app and the share sheet opens again with the clean link, ready to send. Or copy a link and run Rinse from your home screen, a widget, Siri, Back Tap, or the Action Button. Either way, the clean link gets copied.
 
