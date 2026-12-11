@@ -1,0 +1,73 @@
+{
+  "about": "Rinse's own additions to the ClearURLs list, in the same format. clearurls.json is kept exactly as downloaded so it can be updated; every change lives here.",
+
+  "skipProviders": [
+    "site.com", "site2.com", "site3.com",
+    "ClearURLsTest", "ClearURLsTest2", "ClearURLsTestBlock", "ClearURLsTestBlock2"
+  ],
+
+  "overrides": {
+    "instagram": {
+      "redirections": ["^https?:\\/\\/l\\.instagram\\.com\\/.*?[?&]u=([^&]*)"]
+    }
+  },
+
+  "providers": {
+    "extra: click IDs on any site": {
+      "urlPattern": ".*",
+      "rules": [
+        "ttclid", "li_fat_id", "gbraid", "wbraid", "gad_source", "gad_campaignid",
+        "epik", "_branch_match_id", "_branch_referrer", "rdt_cid", "ScCid",
+        "irclickid", "_kx", "hsa_[a-z]+", "s_kwcid", "ef_id"
+      ]
+    },
+    "extra: Spotify": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?spotify\\.com",
+      "rules": ["dlsi", "nd", "pi", "context", "sp_cid"]
+    },
+    "extra: YouTube": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?(?:youtube\\.com|youtu\\.be)",
+      "rules": ["source_ve_path", "embeds_referring_euri", "embeds_referring_origin", "embeds_euri"]
+    },
+    "extra: TikTok": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?tiktok\\.com",
+      "rules": [
+        "is_from_webapp", "sender_device", "sender_web_id", "web_id", "share_app_id",
+        "share_item_id", "share_link_id", "share_author_id", "share_region", "social_sharing",
+        "is_copy_url", "tt_from", "checksum", "sec_user_id", "enter_from", "refer", "_svg"
+      ]
+    },
+    "extra: Threads": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?threads\\.(?:net|com)",
+      "rules": ["xmt", "slof"]
+    },
+    "extra: LinkedIn": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?linkedin\\.com",
+      "rules": ["rcm", "midToken", "midSig", "trkEmail", "eid"]
+    },
+    "extra: Facebook": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?facebook\\.com",
+      "rules": ["rdid", "share_url", "extid"]
+    },
+    "extra: Pinterest": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?pinterest(?:\\.[a-z]{2,}){1,}",
+      "rules": ["invite_code", "sender", "sfo"]
+    },
+    "extra: SoundCloud": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?soundcloud\\.com",
+      "rules": ["si"]
+    },
+    "extra: Substack": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?substack\\.com",
+      "rules": ["r", "triedRedirect", "showWelcomeOnShare", "isFreemail"]
+    },
+    "extra: Snapchat": {
+      "urlPattern": "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?snapchat\\.com",
+      "rules": ["share_id", "sender_web_id"]
+    },
+    "extra: Google Maps": {
+      "urlPattern": "^https?:\\/\\/(?:(?:[a-z0-9-]+\\.)*?google(?:\\.[a-z]{2,}){1,}\\/maps|maps\\.app\\.goo\\.gl\\/)",
+      "rules": ["g_ep", "g_st", "entry"]
+    }
+  }
+}

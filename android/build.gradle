@@ -1,0 +1,70 @@
+// Rinse for Android. Build with: gradle assembleDebug (or open this folder in Android Studio).
+plugins {
+    id "com.android.application" version "8.7.3"
+}
+
+// The version comes from the Mac app's Info.plist, so every version shares one number.
+def plist = file("../mac/Info.plist").text
+def rinseVersion = (plist =~ /CFBundleShortVersionString<\/key>\s*<string>([0-9.]+)<\/string>/)[0][1]
+def parts = (rinseVersion.tokenize(".") + ["0", "0"]).take(3).collect { it as int }
+
+android {
+    namespace "io.github.dchanchani.rinse"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "io.github.dchanchani.rinse"
+        minSdk 24
+        targetSdk 35
+        versionName rinseVersion
+        versionCode parts[0] * 10000 + parts[1] * 100 + parts[2]
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    sourceSets {
+        main.assets.srcDirs = ["../core"]          // the shared cleaner and its rules
+        androidTest.assets.srcDirs = ["../tests"]  // the before/after examples
+    }
+
+    // Releases are signed with Rinse's key, which the release workflow gets from GitHub's secrets.
+    // Without it, a release build is left unsigned.
+    signingConfigs {
+        release {
+            if (System.getenv("RINSE_KEYSTORE")) {
+                storeFile file(System.getenv("RINSE_KEYSTORE"))
+                storePassword System.getenv("RINSE_KEYSTORE_PASSWORD")
+                keyAlias "rinse"
+                keyPassword System.getenv("RINSE_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv("RINSE_KEYSTORE") ? signingConfigs.release : null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // Android's lint findings as plain text too, which GitHub prints in the build log.
+    lint {
+        textReport true
+        textOutput file("build/reports/lint.txt")
+    }
+
+    // Leave out the dependency list Google's tools add by default; nothing in Rinse needs it.
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+}
+
+dependencies {
+    // Only for the tests, not part of the app.
+    androidTestImplementation "androidx.test:runner:1.6.2"
+    androidTestImplementation "androidx.test.ext:junit:1.2.1"
+}

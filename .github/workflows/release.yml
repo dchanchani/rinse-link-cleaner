@@ -1,0 +1,166 @@
+# Publishes a release for each file in release-notes/ (v1.0.md becomes "Rinse 1.0").
+# Adding a file creates the release; editing it later updates the notes.
+# GitHub builds Rinse-Mac.zip, Rinse.exe and Rinse.apk from this code and attaches them to the release for the
+# current version, with a record of which commit they came from (see "Privacy and security" in the README).
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ["release-notes/*.md"]
+  workflow_dispatch: # builds both apps without publishing anything, to try out this workflow
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: Build Rinse-Mac.zip
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (Apple Silicon and Intel)
+        run: bash mac/build-app.sh "$RUNNER_TEMP" --universal
+      - name: Check it
+        run: |
+          app="$RUNNER_TEMP/Rinse.app"
+          lipo "$app/Contents/MacOS/Rinse" -verify_arch arm64 x86_64
+          codesign --verify --strict --verbose=2 "$app"
+          "$app/Contents/MacOS/Rinse" --self-test
+      - name: Zip
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/Rinse.app" "$RUNNER_TEMP/out/Rinse-Mac.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: ${{ runner.temp }}/out/Rinse-Mac.zip
+          if-no-files-found: error
+
+  windows:
+    name: Build Rinse.exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: dotnet build windows/Rinse.csproj -c Release
+      - name: Check it starts on its own
+        shell: pwsh
+        run: |
+          $dir = New-Item -ItemType Directory "$env:RUNNER_TEMP\alone"
+          Copy-Item windows\bin\Release\net48\Rinse.exe $dir
+          $log = "$env:RUNNER_TEMP\self-test.log"
+          $run = Start-Process "$dir\Rinse.exe" -ArgumentList "--self-test", "`"$log`"" -Wait -PassThru
+          Get-Content $log
+          if ($run.ExitCode -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: windows/bin/Release/net48/Rinse.exe
+          if-no-files-found: error
+
+  android:
+    name: Build Rinse.apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      # The key that signs every version of the Android app. It has to stay the same forever,
+      # or phones won't install updates over the old version.
+      - name: Get the signing key
+        env:
+          KEYSTORE: ${{ secrets.RINSE_KEYSTORE }}
+          PASSWORD: ${{ secrets.RINSE_KEYSTORE_PASSWORD }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          key="$RUNNER_TEMP/rinse.keystore"
+          if [ -n "$KEYSTORE" ]; then
+            # Spaces or line breaks picked up when pasting the secrets don't matter.
+            printf '%s' "$KEYSTORE" | tr -d ' \t\r\n' | base64 -d > "$key"
+            PASSWORD=$(printf '%s' "$PASSWORD" | tr -d ' \t\r\n')
+          elif [ "$EVENT" = push ]; then
+            echo "::error::Add RINSE_KEYSTORE and RINSE_KEYSTORE_PASSWORD under Settings → Secrets and variables → Actions."
+            exit 1
+          else
+            # A trial run without the real key: sign with a throwaway one, to test the signing steps.
+            PASSWORD=$(openssl rand -hex 16)
+            echo "::add-mask::$PASSWORD"
+            keytool -genkeypair -keystore "$key" -storetype PKCS12 -alias rinse -keyalg RSA -keysize 4096 \
+              -validity 36500 -dname "CN=Rinse test key" -storepass "$PASSWORD" -keypass "$PASSWORD" 2>&1 | tail -1
+          fi
+          {
+            echo "RINSE_KEYSTORE=$key"
+            echo "RINSE_KEYSTORE_PASSWORD=$PASSWORD"
+          } >> "$GITHUB_ENV"
+      - name: Build
+        run: gradle -p android assembleRelease
+      - name: Check the signature
+        run: |
+          apk=$(find android/build/outputs/apk/release -name "*.apk" | head -1)
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs "$apk"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$apk" "$RUNNER_TEMP/out/Rinse.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: ${{ runner.temp }}/out/Rinse.apk
+          if-no-files-found: error
+
+  release:
+    name: Publish
+    needs: [mac, windows, android]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write     # for the record of which commit the downloads were built from
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/apps
+          merge-multiple: true
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            ${{ runner.temp }}/apps/Rinse-Mac.zip
+            ${{ runner.temp }}/apps/Rinse.exe
+            ${{ runner.temp }}/apps/Rinse.apk
+      - name: Publish or update releases whose notes changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          APPS: ${{ runner.temp }}/apps
+        run: |
+          version=$(sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' mac/Info.plist)
+          if git cat-file -e "$BEFORE" 2>/dev/null; then
+            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'release-notes/*.md')
+          else
+            changed=$(ls release-notes/*.md)
+          fi
+          for file in $changed; do
+            [ -f "$file" ] || continue
+            tag=$(basename "$file" .md)
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release edit "$tag" --title "Rinse ${tag#v}" --notes-file "$file"
+            else
+              gh release create "$tag" --title "Rinse ${tag#v}" --notes-file "$file" --target "$GITHUB_SHA"
+            fi
+            # Downloads go on the current version's release, once. Older releases keep theirs.
+            if [ "$tag" = "v$version" ]; then
+              have=$(gh release view "$tag" --json assets --jq '.assets[].name')
+              for app in Rinse-Mac.zip Rinse.exe Rinse.apk; do
+                grep -qx "$app" <<<"$have" || gh release upload "$tag" "$APPS/$app"
+              done
+            fi
+          done

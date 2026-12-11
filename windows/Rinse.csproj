@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Rinse for Windows: one Rinse.exe that runs on the .NET Framework 4.8 built into Windows 10 and 11. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Rinse</RootNamespace>
+    <AssemblyName>Rinse</AssemblyName>
+    <Product>Rinse – Link Cleaner</Product>
+    <AssemblyTitle>Rinse</AssemblyTitle>
+    <Company>Rinse</Company>
+    <Copyright>MIT License</Copyright>
+    <ApplicationIcon>Resources\Rinse.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>false</GenerateBindingRedirectsOutputType>
+    <!-- The version comes from the Mac app's Info.plist, so every version shares one number. -->
+    <PlistText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\mac\Info.plist'))</PlistText>
+    <PlistVersion>$([System.Text.RegularExpressions.Regex]::Match($(PlistText), 'CFBundleShortVersionString&lt;/key&gt;\s*&lt;string&gt;[0-9.]+').Value)</PlistVersion>
+    <Version>$([System.Text.RegularExpressions.Regex]::Replace($(PlistVersion), '^[\s\S]*&gt;', ''))</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests\**" />
+    <None Remove="Tests\**" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Net.Http" />
+    <PackageReference Include="Jint" Version="4.18.2" />
+  </ItemGroup>
+
+  <!-- Packed inside Rinse.exe: the shared cleaner, its rules and the icons. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\core\scrub.js" LogicalName="scrub.js" />
+    <EmbeddedResource Include="..\core\rules\clearurls.json" LogicalName="rules/clearurls.json" />
+    <EmbeddedResource Include="..\core\rules\extra.json" LogicalName="rules/extra.json" />
+    <EmbeddedResource Include="..\core\rules\short-links.json" LogicalName="rules/short-links.json" />
+    <EmbeddedResource Include="Resources\*.ico" Exclude="Resources\Rinse.ico" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Pack the JavaScript engine's files (Jint) inside Rinse.exe too, so it's a single file. -->
+  <Target Name="PackLibraries" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <EmbeddedResource Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'" LogicalName="lib/%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension)" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" />
+    </ItemGroup>
+  </Target>
+</Project>

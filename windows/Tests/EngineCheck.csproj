@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs every case in tests/cases.json through the Windows app's own engine code (Engine.cs and Jint),
+       plus checks of which clipboard contents get left alone. Usage: dotnet run -f net48 (or net8.0) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Rinse.Tests</RootNamespace>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Engine.cs" />
+    <Compile Include="..\ClipboardRules.cs" />
+    <PackageReference Include="Jint" Version="4.18.2" />
+  </ItemGroup>
+</Project>

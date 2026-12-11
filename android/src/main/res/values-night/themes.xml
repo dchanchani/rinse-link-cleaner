@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Rinse" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/rinse_blue</item>
+        <item name="android:colorAccent">@color/rinse_blue</item>
+    </style>
+</resources>

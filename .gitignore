@@ -1,0 +1,12 @@
+dist/
+.DS_Store
+node_modules/
+windows/bin/
+windows/obj/
+windows/Tests/bin/
+windows/Tests/obj/
+android/build/
+android/.gradle/
+android/local.properties
+*.keystore
+*.jks

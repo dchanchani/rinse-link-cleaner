@@ -1,0 +1,5 @@
+c97b927d1c1456e3b9cf1e9f2fa412c95468b9db2eb348efdc33c63c774e3976  icons/rinse-icon.svg
+efc0d3877e2befc7418495b4f63947d08eb34d9ebe6c4741bdbb4fdea186bd8d  icons/rinse-icon-small.svg
+b3c91ccacc4aceeea5f508bafaf4dca9c7d058c775cb577ef232368b6f6cb171  icons/menu-bar.svg
+04e5dd811c2f22d43e96f787b215315019f7b3ce40bc2e2a4bdfc00956391cd0  icons/cleaned.svg
+7ef211a1f52b56abdde8f79fcf0562142eb63a9bf942d4d2889356d5cbd12245  icons/android-foreground.svg
