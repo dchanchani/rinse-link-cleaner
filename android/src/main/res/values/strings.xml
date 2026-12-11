@@ -11,7 +11,7 @@
     <string name="failed">Couldn\'t start the cleaner. Try again, or update Android System WebView.</string>
     <string name="expand_setting">Open short share links to find the real address</string>
     <string name="how_to">Or use it from any app: tap Share → Rinse and the share menu opens again with the clean link, ready to send. You can also select a link and pick Rinse from the menu with Copy and Paste.</string>
-    <string name="privacy">Everything happens on your phone, except short share links (like reddit.com/r/…/s/…), which Rinse opens to find the real address. It sends no cookies, so the site can\'t tell it\'s you.</string>
+    <string name="privacy">Everything happens on your phone, except short share links (like reddit.com/r/…/s/…), which Rinse opens to find the real address. It sends no cookies, so the site only sees a visit from your IP address, like any page you open.</string>
     <string name="updates">Check for updates</string>
     <string name="version">Rinse %1$s</string>
     <string name="before_after">Before: %1$s\n\nAfter:  %2$s</string>

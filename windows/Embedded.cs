@@ -8,7 +8,7 @@ using System.Text;
 namespace Rinse
 {
     /// <summary>
-    /// Everything Rinse needs is packed inside Rinse.exe: the cleaner, the rules, the icons and the
+    /// Everything Rinse needs is packed inside Rinse.exe: the cleaner, the rules, the icons, and the
     /// JavaScript engine's files. This reads them back out.
     /// </summary>
     internal static class Embedded

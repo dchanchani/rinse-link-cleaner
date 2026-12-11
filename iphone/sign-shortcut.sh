@@ -29,5 +29,5 @@ fi
 echo
 echo "Click Add Shortcut in the window that opens. It'll show up on your iPhone once iCloud syncs."
 echo "If you had an older Rinse in Shortcuts, delete that one."
-echo "To share it, right-click Rinse in Shortcuts and choose Share → Copy iCloud Link."
+echo "To share it, Control-click Rinse in Shortcuts and choose Share → Copy iCloud Link."
 open "$OUT"

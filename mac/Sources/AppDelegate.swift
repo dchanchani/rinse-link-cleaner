@@ -205,7 +205,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         pasteboard.setString(original, forType: .string)
         lastSeenChangeCount = pasteboard.changeCount // put back as-is, don't clean it again
         lastOriginal = nil
-        lastHeaderItem.title = "Put the original link back"
+        lastHeaderItem.title = "Original link put back"
         lastBeforeItem.title = ""
         lastAfterItem.title = ""
         refreshMenu()

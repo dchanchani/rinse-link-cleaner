@@ -91,7 +91,7 @@ namespace Rinse
             if (firstRun)
             {
                 tray.ShowBalloonTip(8000, "Rinse is running",
-                    "Links get cleaned as you copy them. Rinse lives in the corner of the taskbar. If you don't see it, click the ^ arrow (Show hidden icons).",
+                    "Links get cleaned as you copy them. Rinse's icon is in the system tray, by the clock. If you don't see it, click the ^ arrow (Show hidden icons).",
                     ToolTipIcon.None);
             }
         }
@@ -201,7 +201,7 @@ namespace Rinse
         {
             if (lastOriginal == null || !SetClipboardText(lastOriginal)) return;
             lastOriginal = null;
-            lastHeaderItem.Text = "Put the original link back";
+            lastHeaderItem.Text = "Original link put back";
             lastBeforeItem.Text = "";
             lastAfterItem.Text = "";
             RefreshMenu();

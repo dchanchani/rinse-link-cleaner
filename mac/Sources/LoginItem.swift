@@ -16,7 +16,7 @@ enum LoginItem {
     /// An app opened straight from Downloads runs from a temporary copy macOS makes, which can't open at login.
     static var isTemporaryCopy: Bool { Bundle.main.bundlePath.contains("/AppTranslocation/") }
 
-    /// What goes in the file, to start the Rinse at `executable`.
+    /// What goes in the file, to start the copy of Rinse at `executable`.
     static func contents(for executable: String) -> Data? {
         let agent: [String: Any] = [
             "Label": label,

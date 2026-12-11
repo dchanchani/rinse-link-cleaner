@@ -1,4 +1,4 @@
-# Runs after every change. Free on public repositories (GitHub's standard machines).
+# Builds each app and runs the tests on every pull request and every push to main.
 name: Checks
 
 on:

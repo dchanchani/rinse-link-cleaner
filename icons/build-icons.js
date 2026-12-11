@@ -6,7 +6,7 @@
 //   node icons/build-icons.js --check  fails if anything is out of date (used by the automatic checks)
 //
 // There are two versions of the same shape. Small sizes (the menu bar, and the app icon at
-// 16 and 32 points) get thicker lines, wider gaps and a bigger drop, so they don't blur.
+// 16 and 32 points) get thicker lines, wider gaps, and a bigger drop, so they don't blur.
 // All sizes are in units of a 1024 x 1024 canvas.
 "use strict";
 const fs = require("fs");
@@ -287,7 +287,7 @@ async function main() {
     }
     console.log(`Icons are up to date (${Object.keys(SVGS).length} drawings, ${PNGS.length} PNGs, ${ICOS.length} ICOs).`);
   } else {
-    console.log(`Wrote ${Object.keys(SVGS).length} drawings${process.argv.includes("--png") ? `, ${PNGS.length} PNGs and ${ICOS.length} ICOs` : ""}.`);
+    console.log(`Wrote ${Object.keys(SVGS).length} drawings${process.argv.includes("--png") ? `, ${PNGS.length} PNGs, and ${ICOS.length} ICOs` : ""}.`);
   }
 }
 main();

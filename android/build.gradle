@@ -3,7 +3,7 @@ plugins {
     id "com.android.application" version "8.7.3"
 }
 
-// The version comes from the Mac app's Info.plist, so the Mac, Windows and Android apps share one number.
+// The version comes from the Mac app's Info.plist, so the Mac, Windows, and Android apps share one number.
 def plist = file("../mac/Info.plist").text
 def rinseVersion = (plist =~ /CFBundleShortVersionString<\/key>\s*<string>([0-9.]+)<\/string>/)[0][1]
 def parts = (rinseVersion.tokenize(".") + ["0", "0"]).take(3).collect { it as int }

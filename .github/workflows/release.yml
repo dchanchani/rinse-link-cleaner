@@ -1,6 +1,6 @@
 # Publishes a release for each file in release-notes/ (v1.0.md becomes "Rinse 1.0").
 # Adding a file creates the release; editing it later updates the notes.
-# GitHub builds Rinse-Mac.zip, Rinse.exe and Rinse.apk from this code and attaches them to the release for the
+# GitHub builds Rinse-Mac.zip, Rinse.exe, and Rinse.apk from this code and attaches them to the release for the
 # current version, with a record of which commit they came from (see "Privacy and security" in the README).
 name: Release
 
@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
     paths: ["release-notes/*.md"]
-  workflow_dispatch: # builds both apps without publishing anything, to try out this workflow
+  workflow_dispatch: # builds all three apps without publishing anything, to try out this workflow
 
 permissions:
   contents: read
@@ -88,7 +88,7 @@ jobs:
             echo "::error::Add RINSE_KEYSTORE and RINSE_KEYSTORE_PASSWORD under Settings → Secrets and variables → Actions."
             exit 1
           else
-            # A trial run without the real key: sign with a throwaway one, to test the signing steps.
+            # Started by hand, without the real key: sign with a temporary key so the signing steps still get tested.
             PASSWORD=$(openssl rand -hex 16)
             echo "::add-mask::$PASSWORD"
             keytool -genkeypair -keystore "$key" -storetype PKCS12 -alias rinse -keyalg RSA -keysize 4096 \

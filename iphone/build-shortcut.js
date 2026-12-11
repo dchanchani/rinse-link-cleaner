@@ -3,7 +3,7 @@
  *
  * Shortcuts can't run our JavaScript engine (core/scrub.js), so this file turns
  * the same rule files into a Shortcut made only of Apple's built-in actions:
- * Match Text, Replace Text, dictionaries and Expand URL. No apps, no scripts,
+ * Match Text, Replace Text, dictionaries, and Expand URL. No apps, no scripts,
  * no servers. The rules travel inside the Shortcut as one block of text.
  *
  * The Shortcut does what scrub.js does, step by step:
@@ -88,7 +88,7 @@ function anyOf(list) {
   return list.length === 1 ? list[0] : list.map((s) => "(?:" + s + ")").join("|");
 }
 
-// The same provider list, overrides and skips as buildSites() in core/scrub.js.
+// The same provider list, overrides, and skips as buildSites() in core/scrub.js.
 function loadProviders(clearUrls, extra) {
   const skip = new Set(extra.skipProviders || []);
   const overrides = extra.overrides || {};
@@ -175,7 +175,7 @@ function hostKey(rest) {
   const continues = /^(?:\\\.|\(\?:\\\.\[a-z\]|\\\/|\/|\\\?|:|$)/.test(after);
   const hostGoesOn = /^(?:\\\.|\(\?:\\\.\[a-z\])/.test(after);
   // Every label but the last ends at a dot. The last ends cleanly only if what
-  // follows starts a new label, a port, the path or the query.
+  // follows starts a new label, a port, the path, or the query.
   const usable = labels.filter((label, i) => {
     const isLast = i === labels.length - 1;
     if (isLast && !continues) return false;
@@ -568,7 +568,7 @@ function cleanPass(b, V, h) {
   });
 }
 
-// Applies one rule record (a redirect, a cut or a parameter list) to "Work".
+// Applies one rule record (a redirect, a cut, or a parameter list) to "Work".
 function applyRecord(b, V, h) {
   const { ifSome, ifNone, ifYes, ifMatches, hostOf } = h;
 

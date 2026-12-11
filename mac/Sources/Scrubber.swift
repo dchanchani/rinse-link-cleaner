@@ -76,7 +76,7 @@ final class Scrubber {
 }
 
 /// Opens short share links (like reddit.com/r/x/s/AbC123) to find the real address.
-/// No cookies and no cache, so the site sees a visit but can't tell it's you.
+/// No cookies and no cache, so nothing ties the visit to you except your IP address.
 final class LinkExpander {
     private let session: URLSession = {
         let config = URLSessionConfiguration.ephemeral
