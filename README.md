@@ -23,7 +23,7 @@ It knows 200+ sites, using the [ClearURLs](https://github.com/ClearURLs/Rules) r
 
 1. Download `Rinse-Mac.zip` from the [latest release](https://github.com/dchanchani/rinse-link-cleaner/releases/latest), open it, and drag Rinse into your Applications folder.
 2. Open Rinse. macOS says Apple couldn't check it for malware, because Rinse doesn't come from a paid, registered developer. Close that message (don't move it to the Trash).
-3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the note about Rinse. You only do this once.
+3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the note about Rinse. You only do this once. If the message keeps coming back, see [If Rinse won't open](#if-rinse-wont-open).
 4. Rinse's icon, a link with a drop, shows up in your menu bar. If macOS asks whether Rinse can paste from other apps, pick Always Allow.
 
 Then just copy links like normal. The icon flashes a checkmark when it cleans one, and the menu lets you see or undo the last change. It opens when you log in, which you can turn off with **Open at Login** in the menu.
@@ -49,7 +49,7 @@ Tip: tap **Edit Actions** at the bottom of the share sheet and add Rinse to Favo
 ## Windows
 
 1. Download `Rinse.exe` from the [latest release](https://github.com/dchanchani/rinse-link-cleaner/releases/latest) and move it somewhere it can stay, like your Documents folder.
-2. Double-click it. Windows says "Windows protected your PC" because Rinse doesn't come from a paid, registered developer. Click **More info → Run anyway**. You only do this once.
+2. Double-click it. Windows says "Windows protected your PC" because Rinse doesn't come from a paid, registered developer. Click **More info → Run anyway**. You only do this once. No **Run anyway**? See [If Rinse won't open](#if-rinse-wont-open).
 3. Rinse's icon shows up in the system tray, by the clock. Windows may hide it under the **^** arrow (**Show hidden icons**) at first. Drag it onto the taskbar if you want to see it.
 
 It works like the Mac version: copy links like normal, and the menu shows the last change with undo. It starts with Windows, which you can turn off with **Start with Windows** in the menu.
@@ -59,12 +59,22 @@ To remove it, turn off **Start with Windows** in its menu, click **Exit**, and d
 ## Android
 
 1. On your phone, download `Rinse.apk` from the [latest release](https://github.com/dchanchani/rinse-link-cleaner/releases/latest) and open it.
-2. Android asks whether your browser can install apps. Tap **Settings**, turn on **Allow from this source**, then go back and tap **Install**. You can turn it off again afterward.
+2. Android asks whether your browser can install apps. Tap **Settings**, turn on **Allow from this source**, then go back and tap **Install**. You can turn it off again afterward. Can't turn it on? See [If Rinse won't open](#if-rinse-wont-open).
 3. If Play Protect says it doesn't recognize the app, tap **More details → Install anyway**.
 
 Android doesn't let apps watch your clipboard either, so it works like the iPhone version. Tap **Share → Rinse** in any app and the share menu opens again with the clean link. You can also select a link and pick **Rinse** from the menu with Copy and Paste, or copy a link and open the app.
 
 The Windows and Android versions are new. They pass the same tests as the others, but haven't been tried on many real computers and phones yet. If something's off, [open an issue](https://github.com/dchanchani/rinse-link-cleaner/issues).
+
+## If Rinse won't open
+
+Apple, Microsoft, and Google check apps from developers who pay to register with them. Rinse isn't registered, so your Mac, PC, or phone warns you the first time and asks you to confirm. The warning means Rinse wasn't checked, not that anything was found. To see what Rinse does, read [Privacy and security](#privacy-and-security). The iPhone version is a Shortcut, so it doesn't get these warnings.
+
+Some devices don't let you confirm at all:
+
+- **Work or school Mac:** **Open Anyway** is missing, or the same message comes back after you click it. Your organization only allows registered apps, so ask your IT team. If they're OK with it, you can build Rinse yourself (see [Mac](#mac)), since macOS usually doesn't check apps built on the same Mac. Installing Apple's Command Line Tools may need an admin password.
+- **Windows with no Run anyway:** either your organization blocks unregistered apps (ask your IT team), or Smart App Control is on, which is common on new Windows 11 PCs. You can turn it off in **Windows Security → App & browser control → Smart App Control settings**, but that turns it off for every app, not just Rinse.
+- **Work or school Android phone:** **Allow from this source** is greyed out, or a message says your admin doesn't allow it. If your work apps are in a separate work profile (they have a briefcase badge), try downloading Rinse in a browser outside it. Otherwise, ask your IT team.
 
 ## Updates
 
